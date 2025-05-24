@@ -54,7 +54,10 @@ func (pg *PostgresWorkoutStore) CreateWorkout(workout *Workout) (*Workout, error
 	if err != nil {
 		return nil, err
 	}
-	for _, entry := range workout.Entries {
+	// for _, entry := range workout.Entries {
+	for i := range workout.Entries {
+		entry := &workout.Entries[i]
+
 		query := `
 		INSERT INTO workout_entries (workout_id, exercise_name, sets, reps, duration_seconds, weight, notes, order_index)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
