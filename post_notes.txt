@@ -126,8 +126,8 @@ curl -X PUT http://localhost:8080/workouts/2 \
 curl -X POST http://localhost:8080/users \
      -H "Content-Type: application/json" \
      -d '{
-           "username": "john_doe",
-           "email": "john.doe@example.com",
+           "username": "john_does",
+           "email": "john.does@example.com",
            "password": "securepassword123",
            "bio": "Fitness enthusiast and software developer"
          }'

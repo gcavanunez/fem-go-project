@@ -11,6 +11,7 @@ import (
 
 func Open() (*sql.DB, error) {
 	db, err := sql.Open("pgx", "host=localhost user=postgres dbname=fem_workouts port=5432 sslmode=disable")
+	// db, err := sql.Open("pgx", "host=localhost user=postgres dbname=fem_workouts port=5432 sslmode=disable")
 
 	// Add enhanced configuration to the connection pool settings with: db.SetMaxOpenConns(), db.SetMaxIdleConns(), and db.SetConnMaxIdleTime()
 
