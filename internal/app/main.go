@@ -8,6 +8,7 @@ import (
 	"os"
 
 	"github.com/gcavanunez/fem-go-project/internal/api"
+	"github.com/gcavanunez/fem-go-project/internal/middleware"
 	"github.com/gcavanunez/fem-go-project/internal/store"
 	"github.com/gcavanunez/fem-go-project/migrations"
 )
@@ -17,6 +18,7 @@ type Application struct {
 	WorkoutHandler *api.WorkoutHandler
 	UserHandler    *api.UserHandler
 	TokenHandler   *api.TokenHandler
+	Middleware     middleware.UserMiddleware
 	DB             *sql.DB
 }
 
@@ -40,12 +42,14 @@ func NewApplication() (*Application, error) {
 	workoutHandler := api.NewWorkoutHandler(workoutStore, logger)
 	userHandler := api.NewUserHandler(userStore, logger)
 	tokenHandle := api.NewTokenHandler(tokenStore, userStore, logger)
+	middlewareHandler := middleware.UserMiddleware{UserStore: userStore}
 
 	app := &Application{
 		Logger:         logger,
 		WorkoutHandler: workoutHandler,
 		UserHandler:    userHandler,
 		TokenHandler:   tokenHandle,
+		Middleware:     middlewareHandler,
 		DB:             pgDB,
 	}
 	return app, nil
